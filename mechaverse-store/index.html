@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MechaVerse | Techwear in Liverpool</title>
+<meta name="claude:search" content="MechaVerse is a concept online techwear store set in Liverpool, with product filters, a basket, demo checkout and a 3D runner who gets dressed as you scroll.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#home">MechaVerse</a>
+  <nav id="nav"><a href="#shop">Shop</a><a href="#about">About</a><a href="#help">Delivery</a><a href="#visit">Visit</a><a href="account.html">Account</a></nav>
+  <a id="count" href="#basket">Basket 0</a>
+  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+<main>
+  <section id="home" class="hero">
+    <h1>Built for Liverpool rain</h1>
+    <p>Scroll to dress the runner. Each floating piece flies on as you go.</p>
+    <a class="btn" href="#shop">Shop the collection</a>
+  </section>
+  <section id="shop">
+    <h2>Shop</h2>
+    <div class="tools">
+      <button data-cat="All" aria-pressed="true">All</button><button data-cat="Clothing" aria-pressed="false">Clothing</button><button data-cat="Footwear" aria-pressed="false">Footwear</button><button data-cat="Gear" aria-pressed="false">Gear</button>
+      <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+    </div>
+    <div id="products" class="grid"></div>
+  </section>
+  <section id="about">
+    <div class="panel">
+      <h2>About us</h2>
+      <p>MechaVerse is an independent techwear concept from the Ropewalks, Liverpool. We make practical layers and everyday gear for wet commutes, late trains and walks along the waterfront.</p>
+    </div>
+  </section>
+  <section id="basket">
+    <h2>Your basket</h2>
+    <div class="checkout">
+      <div class="panel"><ul id="cart"></ul><dl id="totals"></dl></div>
+      <form id="order" class="panel">
+        <input required placeholder="Full name" aria-label="Full name" autocomplete="name">
+        <input required type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+        <select id="method" aria-label="Delivery method"><option value="post">UK delivery</option><option value="collect">Collect in store</option></select>
+        <input id="address" placeholder="Address and postcode" aria-label="Address and postcode" autocomplete="street-address">
+        <button class="btn">Place demo order</button>
+        <p id="done" role="status">Demo checkout. No payment is taken.</p>
+      </form>
+    </div>
+  </section>
+  <section id="help">
+    <div class="panel">
+      <h2>Delivery and returns</h2>
+      <details><summary>How much is delivery?</summary><p>UK delivery is £3.95, or free on orders of £75 or more. Allow 2 to 4 working days.</p></details>
+      <details><summary>Can I return an item?</summary><p>Tell us within 14 days of delivery, then send it back unused within 14 more days.</p></details>
+      <details><summary>Can I collect my order?</summary><p>Yes, collection from the shop is free.</p></details>
+    </div>
+  </section>
+  <section id="visit">
+    <div class="panel">
+      <h2>Visit us</h2>
+      <p>Bold Street, Liverpool L1<br>Monday to Saturday, 10:00 to 18:00<br>Sunday, 11:00 to 17:00</p>
+      <p>Phone: 0151 496 0128<br>Email: hello@mechaverse.example</p>
+    </div>
+  </section>
+  <section id="ready" class="finale">
+    <h2>Explore the universe</h2>
+    <a class="btn" href="#shop">Shop the look</a>
+  </section>
+</main>
+<footer><p class="brand">MechaVerse</p><p>A GenVerse concept project. The shop and contact details are fictional.</p><p>© 2026 GenVerse</p></footer>
+<dialog id="view"><form method="dialog"><button class="btn small">Close</button></form><div></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/agent.js"></script>
+</body>
+</html>

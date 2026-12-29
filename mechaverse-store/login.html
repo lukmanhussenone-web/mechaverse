@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in | MechaVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html#home">MechaVerse</a>
+  <nav id="nav"><a href="index.html#shop">Shop</a><a href="index.html#about">About</a><a href="index.html#help">Delivery</a><a href="index.html#visit">Visit</a><a href="account.html">Account</a></nav>
+  <a id="count" href="index.html#basket">Basket 0</a>
+  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+<main><section class="narrow">
+  <div class="panel"><h2>Sign in</h2><form id="login"><input name="email" type="email" required placeholder="Email" aria-label="Email"><input type="password" required minlength="6" placeholder="Password (any 6 characters)" aria-label="Password" autocomplete="off"><button class="btn">Sign in</button></form></div>
+  <div class="panel"><h2>Create account</h2><form id="register"><input name="name" required placeholder="Full name" aria-label="Full name"><input name="email" type="email" required placeholder="Email" aria-label="Email"><input type="password" required minlength="6" placeholder="Choose any test password" aria-label="Password" autocomplete="off"><button class="btn">Create account</button></form></div>
+  <p>Demo only: do not use a real password. It is never saved or sent.</p>
+</section></main>
+<footer><p class="brand">MechaVerse</p><p>A GenVerse concept project. The shop and contact details are fictional.</p><p>© 2026 GenVerse</p></footer>
+<script src="js/api.js"></script>
+<script>
+  document.querySelector('#login').onsubmit = async e => { e.preventDefault(); await API.login(e.target.email.value); location.href = 'account.html'; };
+  document.querySelector('#register').onsubmit = async e => { e.preventDefault(); const f = e.target.elements; await API.register(f.namedItem('name').value, f.email.value); location.href = 'account.html'; };
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>
